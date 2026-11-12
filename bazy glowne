@@ -126,8 +126,8 @@
 
 --------------------------------------------------------------------------------------------------------------
 12.11.26
--- ZADANIE 1  
 
+-- ZADANIE 1  
 -- ALTER TABLE zadanie DROP CONSTRAINT zadanie_ibfk_1;
 
 -- ALTER TABLE projekt DROP CONSTRAINT projekt_ibfk_1;
@@ -144,6 +144,7 @@
 -- ALTER TABLE projekt
 -- 	ADD FOREIGN KEY (menedzer_projektu)
 --     REFERENCES pracownik(id_pracownika);
+
 
 -- ZADANIE 2 
 -- ALTER TABLE zadanie
@@ -167,9 +168,40 @@
 -- WHERE id_zadania = 5;
 
 
-    
+-- ZADANIE 3
+-- ALTER TABLE projekt
+-- ADD COLUMN opis_kratki VARCHAR(50) NULL;
+
+-- ALTER TABLE projekt
+-- MODIFY COLUMN opis_kratki VARCHAR(200) NULL;
+
+-- UPDATE projekt SET opis_kratki = "POWAZNY TEMAT" WHERE id_projektu = 1;
+-- UPDATE projekt SET opis_kratki = "bardzo nie wazny klient" WHERE id_projektu = 3;
 
 
+-- SELECT id_projektu FROM projekt;
+-- SELECT nazwa_projektu FROM projekt;
+-- SELECT opis_kratki FROM projekt;
+
+-- ALTER TABLE projekt
+-- DROP COLUMN opis_kratki;
+
+
+-- ZADANIE 4 
+-- ALTER TABLE zadanie
+-- DROP FOREIGN KEY zadanie_ibfk_2;
+
+-- ALTER TABLE zadanie
+-- ADD FOREIGN KEY (projekt)
+-- REFERENCES projekt(id_projektu)
+-- ON DELETE SET NULL;
+
+-- DELETE FROM projekt
+-- WHERE id_projektu = 2;
+
+-- SELECT id_zadania, nazwa_zadania, projekt
+-- FROM zadanie
+-- WHERE projekt is NULL;
 
 
 
