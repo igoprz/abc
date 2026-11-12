@@ -1,3 +1,4 @@
+5.11.26
 -- zad 1
 -- CREATE  TABLE pracownik (
 -- 	-- id_pracownika INT AUTO_INCREMENT PRIMARY KEY,
@@ -123,7 +124,47 @@
 -- ("2", "2"),
 -- ("1","1")
 
+--------------------------------------------------------------------------------------------------------------
+12.11.26
+-- ZADANIE 1  
 
+-- ALTER TABLE zadanie DROP CONSTRAINT zadanie_ibfk_1;
+
+-- ALTER TABLE projekt DROP CONSTRAINT projekt_ibfk_1;
+
+-- ALTER TABLE pracownik 
+-- 	DROP PRIMARY KEY ,
+--     ADD PRIMARY KEY (id_pracownika);
+
+-- ALTER TABLE zadanie	
+-- 	ADD FOREIGN KEY (id_pracownika)
+--     REFERENCES pracownik(id_pracownika)
+--     ON DELETE SET NULL;
+--     
+-- ALTER TABLE projekt
+-- 	ADD FOREIGN KEY (menedzer_projektu)
+--     REFERENCES pracownik(id_pracownika);
+
+-- ZADANIE 2 
+-- ALTER TABLE zadanie
+-- ADD COLUMN godziny_szacowane INT DEFAULT 8;
+
+-- UPDATE zadanie SET godziny_szacowane = 2 WHERE id_zadania = 3;
+-- UPDATE zadanie SET godziny_szacowane = 14 WHERE id_zadania = 1;
+-- UPDATE zadanie SET godziny_szacowane = 10 WHERE id_zadania = 2;
+
+-- ALTER TABLE zadanie 
+-- ALTER COLUMN godziny_szacowane SET DEFAULT 6;
+
+-- INSERT INTO zadanie (nazwa_zadania, priorerytet)
+-- VALUES ("jaa", "normalny");
+
+-- SELECT id_zadania, nazwa_zadania, godziny_szacowane
+-- FROM zadanie
+-- WHERE nazwa_zadania = "jaa";
+
+-- DELETE FROM zadanie
+-- WHERE id_zadania = 5;
 
 
     
